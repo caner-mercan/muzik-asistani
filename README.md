@@ -3,7 +3,7 @@
 Proje Hakkında:
 Bu proje; kullanıcıların sesli olarak anlık ruh hallerini (mutlu, hüzünlü, sakin vb.) sesli komutla anlatan, yapay zeka modelleriyle bu sesin analizini yapan ve tespit edilen duyguya en uygun Spotify şarkılarını otomatik olarak listeleyen web tabanlı bir yapay zeka asistanıdır.
 
-Canlı Web Uygulaması Linki: [https://muzik-asistani-8wfokhdqqj7wunh33sa9ov.streamlit.app/](https://muzik-asistani-8wfokhdqqj7wunh33sa9ov.streamlit.app/)
+Canlı Web Uygulaması Linki: https://muzik-asistani-8wfokhdqqj7wunh33sa9ov.streamlit.app/
 
 Kullanılan Teknolojiler ve Altyapı:
 1. Streamlit: Kullanıcı etkileşimi, ses kaydı alma ve şarkı listeleme arayüzü. Proje Streamlit Cloud üzerinde canlıya alınmıştır.
@@ -12,8 +12,10 @@ Kullanılan Teknolojiler ve Altyapı:
 4. Spotify Web API ve Spotipy: Şarkı önerilerini çekmek için Spotipy kütüphanesi ile Spotify API'ye bağlanılır.
 5. FFmpeg: Ses dosyalarının sunucu üzerinde doğru çözülebilmesi ve işlenebilmesi için kullanılan altyapıdır.
 
-API Adresi ve Kimlik Bilgileri Nereden Alındı?
-Spotify API (Client ID ve Client Secret) bilgileri Spotify Developer Dashboard ([https://developer.spotify.com/](https://developer.spotify.com/)) adresinden ücretsiz bir hesap oluşturularak alınmıştır. Güvenlik gereği bu bilgiler açık kaynak koda yazılmamış; Streamlit Cloud'un "Secrets" paneli üzerinden yönetilmektedir.
+Spotify API ve Kimlik Bilgileri Hakkında:
+- Canlı Uygulamayı Kullananlar İçin: Canlı web sitesi üzerinden projeyi test eden veya kullanan ziyaretçilerin kendi Spotify API anahtarlarını almasına gerek yoktur. Sistem arka planda bulut sunucunun güvenli kimlik bilgilerini kullanır.
+- Projeyi Yerelde Çalıştıranlar İçin: Projeyi kendi bilgisayarında (localhost) geliştirmek veya çalıştırmak isteyenlerin Spotify Developer Dashboard (https://developer.spotify.com/) üzerinden ücretsiz bir hesap açıp kendi Client ID ve Client Secret bilgilerini alması gereklidir.
+- Güvenlik: API anahtarları güvenlik gereği kaynak kodunda açıkça saklanmaz; canlı sistemde Streamlit Cloud'un "Secrets" paneli aracılığıyla güvenli bir şekilde yönetilir.
 
 Proje Dosya Yapısı:
 - app.py: Ana uygulama, Whisper ses işleme ve Spotify arama mantığını içeren Python betiği.
@@ -22,7 +24,7 @@ Proje Dosya Yapısı:
 - index.html: Arayüzün sayfa yapılandırma ve web iskelet dosyası.
 - README.md: Projenin tanıtım ve kullanım rehberi.
 
-Terminalden (Yerel Bilgisayarda) Çalıştırma Rehberi:
+Terminalden (Yerel Bilgisayarda) Çalıştırma ve API Ekleme Rehberi:
 Projeyi kendi bilgisayarınızda adım adım yerel olarak çalıştırmak için şu adımları izleyebilirsiniz:
 
 1. Gereksinimleri Kontrol Edin:
@@ -36,8 +38,15 @@ cd proje-klasorunun-yolu
 Terminalde aşağıdaki komutu çalıştırarak gerekli tüm paketleri yükleyin:
 pip install streamlit openai-whisper spotipy torch torchaudio
 
-4. Uygulamayı Başlatın:
-Kurulumlar tamamlandıktan sonra yerel sunucuyu ayağa kaldırmak için şu komutu yazın:
+4. Spotify API Anahtarlarını Projeye Ekleyin (İki Yöntemden Birini Seçin):
+- Yöntem A (Önerilen - Streamlit Secrets Dosyası ile): Proje klasörünün içine ".streamlit" adında bir klasör oluşturun ve içine "secrets.toml" isimli bir dosya açıp şu satırları kendi bilgilerinizle doldurarak kaydedin:
+SPOTIPY_CLIENT_ID = "buraya_kendi_client_id_bilginizi_yazin"
+SPOTIPY_CLIENT_SECRET = "buraya_kendi_client_secret_bilginizi_yazin"
+
+- Yöntem B (Doğrudan Kod İçine Yazarak): app.py dosyasını açın, 22-27. satırlar arasındaki try/except bloğunda bulunan client_id ve client_secret değişkenlerinin karşısına kendi Spotify anahtarlarınızı doğrudan tırnak içinde yazın.
+
+5. Uygulamayı Başlatın:
+Kurulumlar ve API ayarları tamamlandıktan sonra yerel sunucuyu ayağa kaldırmak için terminale şu komutu yazın:
 streamlit run app.py
 
 Bu komut sonrasında tarayıcınız otomatik olarak açılacak ve uygulama http://localhost:8501 adresinde yerel olarak çalışmaya başlayacaktır.
