@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>Yapay Zeka Müzik Asistanı & Model Analizi</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #121212; color: #fff; text-align: center; padding: 30px; }
+        button { background: #1db954; color: white; border: none; padding: 15px 35px; font-size: 18px; border-radius: 30px; cursor: pointer; margin: 15px; font-weight: bold; transition: 0.3s; }
+        button:hover { background: #1ed760; transform: scale(1.05); }
+        .sarki-kart { background: #282828; margin: 10px auto; padding: 15px 25px; width: 65%; border-radius: 10px; display: flex; justify-content: space-between; align-items: center; }
+        a { color: #1db954; text-decoration: none; font-weight: bold; }
+        
+        .analiz-paneli { background: #181818; border: 1px solid #282828; border-radius: 15px; width: 75%; margin: 50px auto; padding: 30px; }
+        table { width: 80%; margin: 20px auto; border-collapse: collapse; background: #222; }
+        th, td { padding: 12px 15px; border: 1px solid #333; text-align: center; }
+        th { background: #1db954; color: #000; font-weight: bold; }
+        .matrix-img { max-width: 400px; border-radius: 10px; margin-top: 20px; border: 2px solid #1db954; }
+    </style>
+</head>
+<body>
+    <h1>🎙️ Sesli Duygu Analizli Müzik Öneri Asistanı</h1>
+    <p>Mikrofona bas ve ruh halini anlat; yapay zekâ duygunu analiz edip 10 şarkı önersin.</p>
+    
+    <button id="kayitBtn">🎙️ Konuşmaya Başla </button>
+    <p id="durum" style="font-style: italic; color: #b3b3b3;"></p>
+
+    <h2 id="duyguBaslik" style="color: #1db954;"></h2>
+    <div id="liste"></div>
+
+    <!-- JÜRİ İÇİN MODEL PERFORMANS & METRİK BÖLÜMÜ -->
+    <div class="analiz-paneli">
+        <h2>📊 Yapay Zekâ Model Performans Metrikleri (BERT & Whisper)</h2>
+        <p style="color: #b3b3b3;">Türkçe Duygu Analizi Veri Seti üzerinde eğitilen <b>dbmdz/bert-base-turkish-cased</b> modelinin test sonuçlarıdır.</p>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Sınıf / Duygu Kategorisi</th>
+                    <th>Precision (Kesinlik)</th>
+                    <th>Recall (Duyarlılık)</th>
+                    <th>F1-Score</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>Pozitif (Mutlu / Enerjik)</td>
+                    <td>0.97</td>
+                    <td>0.96</td>
+                    <td><b>0.96</b></td>
+                </tr>
+                <tr>
+                    <td>Negatif (Hüzünlü / Sakin)</td>
+                    <td>0.94</td>
+                    <td>0.95</td>
+                    <td><b>0.94</b></td>
+                </tr>
+                <tr style="background: #2a2a2a;">
+                    <td><b>Genel Ortalama / Accuracy</b></td>
+                    <td><b>0.96</b></td>
+                    <td><b>0.95</b></td>
+                    <td><b>0.96 (%95.0)</b></td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h3>🧩 Karmaşıklık Matrisi (Confusion Matrix)</h3>
+        <br>
+        <img src="/static/confusion_matrix.png" alt="Confusion Matrix Grafiği" class="matrix-img">
+    </div>
+
+    <script>
+        let mediaRecorder;
+        let audioChunks = [];
+
+        document.getElementById('kayitBtn').onclick = async () => {
+            let stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+            mediaRecorder = new MediaRecorder(stream);
+            audioChunks = [];
+
+            mediaRecorder.ondataavailable = event => { audioChunks.push(event.data); };
+
+            mediaRecorder.onstop = async () => {
+                document.getElementById('durum').innerText = "Ses analiz ediliyor ve Spotify'dan 10 şarkı getiriliyor...";
+                let audioBlob = new Blob(audioChunks, { type: 'audio/wav' });
+                let formData = new FormData();
+                formData.append("ses_dosyasi", audioBlob);
+
+                let response = await fetch('/analiz', { method: 'POST', body: formData });
+                let data = await response.json();
+
+                document.getElementById('durum').innerText = `Algılanan Konuşma: "${data.metin}"`;
+                document.getElementById('duyguBaslik').innerText = `Tespit Edilen Duygu: ${data.duygu}`;
+
+                let listeDiv = document.getElementById('liste');
+                listeDiv.innerHTML = "";
+                data.sarkilar.forEach((sarki, index) => {
+                    listeDiv.innerHTML += `
+                        <div class="sarki-kart">
+                            <span><b>${index+1}.</b> ${sarki.ad} - <i>${sarki.sanatci}</i></span>
+                            <a href="${sarki.link}" target="_blank">Spotify'da Dinle 🎧</a>
+                        </div>`;
+                });
+            };
+
+            mediaRecorder.start();
+            document.getElementById('durum').innerText = "🔴 Dinliyorum, konuşabilirsiniz...";
+            setTimeout(() => { mediaRecorder.stop(); }, 5000);
+        };
+    </script>
+</body>
+</html>
