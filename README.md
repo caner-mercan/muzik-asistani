@@ -36,10 +36,12 @@ cd proje-klasorunun-yolu
 
 3. Gerekli Python Kütüphanelerini Yükleyin:
 Terminalde aşağıdaki komutu çalıştırarak gerekli tüm paketleri yükleyin:
+
 pip install streamlit openai-whisper spotipy torch torchaudio
 
-4. Spotify API Anahtarlarını Projeye Ekleyin (İki Yöntemden Birini Seçin):
+5. Spotify API Anahtarlarını Projeye Ekleyin (İki Yöntemden Birini Seçin):
 - Yöntem A (Önerilen - Streamlit Secrets Dosyası ile): Proje klasörünün içine ".streamlit" adında bir klasör oluşturun ve içine "secrets.toml" isimli bir dosya açıp şu satırları kendi bilgilerinizle doldurarak kaydedin:
+- 
 SPOTIPY_CLIENT_ID = "buraya_kendi_client_id_bilginizi_yazin"
 SPOTIPY_CLIENT_SECRET = "buraya_kendi_client_secret_bilginizi_yazin"
 
