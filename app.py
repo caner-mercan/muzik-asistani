@@ -61,10 +61,15 @@ if ses_dosyasi is not None:
     st.success(f"Algılanan Konuşma: \"{metin}\"")
     
     # Duygu Analizi
+  # Duygu Analizi (Daha Geniş Kelime Havuzu)
     metin_kucuk = metin.lower()
-    if any(kelime in metin_kucuk for kelime in ["mutlu", "harika", "güzel", "enerji", "sevinç"]):
+    
+    pozitif_kelimeler = ["mutlu", "harika", "güzel", "enerji", "sevinç", "neşe", "süper", "iyi", "coşku", "keyif", "mükemmel", "enerjik"]
+    negatif_kelimeler = ["üzgün", "kötü", "bunalım", "hüzün", "yalnız", "mutsuz", "ağır", "karanlık", "stres", "yorgun", "sıktı"]
+    
+    if any(kelime in metin_kucuk for kelime in pozitif_kelimeler):
         duygu = "Pozitif (Mutlu / Enerjik)"
-    elif any(kelime in metin_kucuk for kelime in ["üzgün", "kötü", "bunalım", "hüzün", "yalnız"]):
+    elif any(kelime in metin_kucuk for kelime in negatif_kelimeler):
         duygu = "Negatif (Hüzünlü / Sakin)"
     else:
         duygu = "Sakin / Dengeli"
