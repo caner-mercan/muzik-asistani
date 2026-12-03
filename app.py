@@ -12,7 +12,7 @@ st.set_page_config(page_title="Yapay Zeka Müzik Asistanı", page_icon="🎙️"
 @st.cache_resource
 def model_yukle():
     print("Whisper modeli yükleniyor...")
-    model = whisper.load_model("tiny")
+    model = whisper.load_model("base")
     print("Whisper modeli hazır!")
     return model
 
