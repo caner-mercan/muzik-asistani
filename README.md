@@ -36,6 +36,7 @@ cd proje-klasorunun-yolu
 
 3. Gerekli Python Kütüphanelerini Yükleyin:
 Terminalde aşağıdaki komutu çalıştırarak gerekli tüm paketleri yükleyin:
+
 pip install streamlit openai-whisper spotipy torch torchaudio
 
 4. Spotify API Anahtarlarını Projeye Ekleyin (İki Yöntemden Birini Seçin):
