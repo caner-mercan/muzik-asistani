@@ -36,13 +36,12 @@ cd proje-klasorunun-yolu
 
 3. Gerekli Python Kütüphanelerini Yükleyin:
 Terminalde aşağıdaki komutu çalıştırarak gerekli tüm paketleri yükleyin:
-
 pip install streamlit openai-whisper spotipy torch torchaudio
 
-5. Spotify API Anahtarlarını Projeye Ekleyin (İki Yöntemden Birini Seçin):
+4. Spotify API Anahtarlarını Projeye Ekleyin (İki Yöntemden Birini Seçin):
 - Yöntem A (Önerilen - Streamlit Secrets Dosyası ile): Proje klasörünün içine ".streamlit" adında bir klasör oluşturun ve içine "secrets.toml" isimli bir dosya açıp şu satırları kendi bilgilerinizle doldurarak kaydedin:
--SPOTIPY_CLIENT_ID = "buraya_kendi_client_id_bilginizi_yazin"
--SPOTIPY_CLIENT_SECRET = "buraya_kendi_client_secret_bilginizi_yazin"
+SPOTIPY_CLIENT_ID = "buraya_kendi_client_id_bilginizi_yazin"
+SPOTIPY_CLIENT_SECRET = "buraya_kendi_client_secret_bilginizi_yazin"
 
 - Yöntem B (Doğrudan Kod İçine Yazarak): app.py dosyasını açın, 22-27. satırlar arasındaki try/except bloğunda bulunan client_id ve client_secret değişkenlerinin karşısına kendi Spotify anahtarlarınızı doğrudan tırnak içinde yazın.
 
@@ -50,4 +49,4 @@ pip install streamlit openai-whisper spotipy torch torchaudio
 Kurulumlar ve API ayarları tamamlandıktan sonra yerel sunucuyu ayağa kaldırmak için terminale şu komutu yazın:
 streamlit run app.py
 
-Bu komut sonrasında tarayıcınız otomatik olarak açılacak ve uygulama http://localhost:8501 adresinde yerel olarak çalışmaya başlayacaktır.
+Bu komut sonrasında tarayıcınız genellikle otomatik olarak açılacaktır. Eğer tarayıcı otomatik açılmazsa, terminalde ekranda beliren "Local URL" adresini (genellikle http://localhost:8501 veya http://127.0.0.1:8501) kopyalayıp tarayıcınızın adres çubuğuna manuel olarak yapıştırarak uygulamaya erişebilirsiniz.
