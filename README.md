@@ -41,8 +41,8 @@ pip install streamlit openai-whisper spotipy torch torchaudio
 
 5. Spotify API Anahtarlarını Projeye Ekleyin (İki Yöntemden Birini Seçin):
 - Yöntem A (Önerilen - Streamlit Secrets Dosyası ile): Proje klasörünün içine ".streamlit" adında bir klasör oluşturun ve içine "secrets.toml" isimli bir dosya açıp şu satırları kendi bilgilerinizle doldurarak kaydedin:
-SPOTIPY_CLIENT_ID = "buraya_kendi_client_id_bilginizi_yazin"
-SPOTIPY_CLIENT_SECRET = "buraya_kendi_client_secret_bilginizi_yazin"
+-SPOTIPY_CLIENT_ID = "buraya_kendi_client_id_bilginizi_yazin"
+-SPOTIPY_CLIENT_SECRET = "buraya_kendi_client_secret_bilginizi_yazin"
 
 - Yöntem B (Doğrudan Kod İçine Yazarak): app.py dosyasını açın, 22-27. satırlar arasındaki try/except bloğunda bulunan client_id ve client_secret değişkenlerinin karşısına kendi Spotify anahtarlarınızı doğrudan tırnak içinde yazın.
 
